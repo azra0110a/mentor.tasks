@@ -91,12 +91,166 @@ package az.itbrains;
 //        p2.shareThought();
 //        p2.writeBook();
 //        p2.introduce();
+
+
 //    }
 //}
 
 
+//class Account {
+//    String username;
+//    int followers;
+//    boolean isVerified;
+//
+//    public Account(String username, int followers, boolean isVerified) {
+//        this.username = username;
+//        this.followers = followers;
+//        this.isVerified = isVerified;
+//    }
+//
+//    public void showProfile() {
+//        System.out.println(username + " " + followers + " " + isVerified);
+//    }
+//}
+//
+//class PersonalAccount extends Account {
+//    String bio;
+//
+//    public PersonalAccount(String username, int followers, boolean isVerified, String bio) {
+//        super(username, followers, isVerified);
+//        this.bio = bio;
+//    }
+//
+//    @Override
+//    public void showProfile() {
+//        super.showProfile();
+//        System.out.println(bio);
+//    }
+//
+//    public void shareStory() {
+//        System.out.println("Story shared");
+//    }
+//}
+//
+//class BusinessAccount extends Account {
+//    String businessName;
+//    String category;
+//
+//    public BusinessAccount(String username, int followers, boolean isVerified, String businessName, String category) {
+//        super(username, followers, isVerified);
+//        this.businessName = businessName;
+//        this.category = category;
+//    }
+//
+//    @Override
+//    public void showProfile() {
+//        super.showProfile();
+//        System.out.println(businessName + " " + category);
+//    }
+//
+//    public void promoteProduct() {
+//        System.out.println("Product promoted");
+//    }
+//}
+//
+//public class Main {
+//    public static void main(String[] args) {
+//        PersonalAccount p1 = new PersonalAccount("azra_dev", 1200, true, "Java & Backend");
+//        PersonalAccount p2 = new PersonalAccount("nigar_art", 850, false, "Illustration & Design");
+//
+//        BusinessAccount b1 = new BusinessAccount("tech_store", 15400, true, "TechStore", "Electronics");
+//        BusinessAccount b2 = new BusinessAccount("green_cafe", 4300, false, "GreenCafe", "Food");
+//
+//        p1.showProfile();
+//        p1.shareStory();
+//
+//        p2.showProfile();
+//        p2.shareStory();
+//
+//        b1.showProfile();
+//        b1.promoteProduct();
+//
+//        b2.showProfile();
+//        b2.promoteProduct();
+//    }
+//}
 
 
+//class Transport {
+//    String brand;
+//    String model;
+//    double rentalPrice;
+//
+//    public Transport(String brand, String model, double rentalPrice) {
+//        this.brand = brand;
+//        this.model = model;
+//        this.rentalPrice = rentalPrice;
+//    }
+//
+//    public void showInfo() {
+//        System.out.println(brand + " " + model + " " + rentalPrice);
+//    }
+//}
+//
+//class Car extends Transport {
+//    int passengerCount;
+//
+//    public Car(String brand, String model, double rentalPrice, int passengerCount) {
+//        super(brand, model, rentalPrice);
+//        this.passengerCount = passengerCount;
+//    }
+//
+//    @Override
+//    public void showInfo() {
+//        super.showInfo();
+//        System.out.println(passengerCount);
+//    }
+//
+//    public double calculateRental(int days) {
+//        return rentalPrice * days;
+//    }
+//}
+//
+//class Motorcycle extends Transport {
+//    int engineCapacity;
+//
+//    public Motorcycle(String brand, String model, double rentalPrice, int engineCapacity) {
+//        super(brand, model, rentalPrice);
+//        this.engineCapacity = engineCapacity;
+//    }
+//
+//    @Override
+//    public void showInfo() {
+//        super.showInfo();
+//        System.out.println(engineCapacity);
+//    }
+//
+//    public double calculateRental(int days) {
+//        return rentalPrice * days;
+//    }
+//}
+//
+//public class Main {
+//    public static void main(String[] args) {
+//        Car car1 = new Car("Toyota", "Camry", 80.0, 5);
+//        Car car2 = new Car("Hyundai", "Tucson", 95.0, 5);
+//
+//        Motorcycle moto1 = new Motorcycle("Yamaha", "MT-07", 50.0, 689);
+//        Motorcycle moto2 = new Motorcycle("Honda", "CB500F", 45.0, 471);
+//
+//        car1.showInfo();
+//        System.out.println(car1.calculateRental(3));
+//
+//        car2.showInfo();
+//        System.out.println(car2.calculateRental(5));
+//
+//        moto1.showInfo();
+//        System.out.println(moto1.calculateRental(2));
+//
+//        moto2.showInfo();
+//        System.out.println(moto2.calculateRental(4));
+//    }
+//}
 
 
 //class Online{
