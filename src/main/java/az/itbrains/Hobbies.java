@@ -15,7 +15,7 @@ public class Hobbies {
     Set<String> ondord = new LinkedHashSet<>();
     Set<String> onbes = new LinkedHashSet<>();
 
-    public void hobby(ArrayList<Student> studentArrayList, Scanner sc) {
+    public void hobby(ArrayList<Student> studentArray, Scanner sc) {
         if (hobiler.isEmpty()) {
             hobiler.add(10);
             hobiler.add(11);
@@ -68,9 +68,9 @@ public class Hobbies {
 
                 Student tapilan = null;
 
-                for (int i = 0; i < studentArrayList.size(); i++) {
-                    if (studentArrayList.get(i).id == aydi) {
-                        tapilan = studentArrayList.get(i);
+                for (int i = 0; i < studentArray.size(); i++) {
+                    if (studentArray.get(i).id == aydi) {
+                        tapilan = studentArray.get(i);
                         break;
                     }
                 }
@@ -78,7 +78,7 @@ public class Hobbies {
                     System.out.println("hobi kodu ve ya telebe id yanlisdir");
                     continue;
                 }
-                String hobiAdi="";
+                String hobiAdi = "";
                 boolean ugurlu = false;
 
 
@@ -96,7 +96,7 @@ public class Hobbies {
                     } else if (hobi == 15) {
                         onbes.add(tapilan.name);
                     }
-                    System.out.println(tapilan.name+" adli telebe"+hobiAdi+" hobisine elave olundu");
+                    System.out.println(tapilan.name + " adli telebe" + hobiAdi + " hobisine elave olundu");
                 } else {
                     if (hobi == 10) {
                         on.remove(tapilan.name);
@@ -115,7 +115,22 @@ public class Hobbies {
                 }
 
             }
-
+            if(elavesil.equals("1")){
+                Tekrarlar tekrarlar=new Tekrarlar();
+                tekrarlar.yoxla(studentArray,sc);
+            }else if(elavesil.equals("4")){
+                sc.nextLine();
+                ExamQueue examQueue=new ExamQueue();
+                examQueue.novbeniIdareEt(studentArray,sc);
+            }
+            else if(elavesil.equals("2")){
+                sc.nextLine();
+                Yolka yolka=new Yolka();
+                yolka.yolkaYoxla(studentArray,sc);
+            }
+            else{
+                System.out.println("duzgun secim edilmeyib");
+            }
 
         }
 

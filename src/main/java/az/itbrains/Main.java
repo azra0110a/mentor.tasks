@@ -18,7 +18,7 @@ public class Main{
         Student t12 = new Student("Fidan", "Haciyeva", 112, "5162A2", 90);
         Student t13 = new Student("Fidan", "Haciyeva", 113, "5162A1", 95);
         Student t14 = new Student("Murad", "Quliyev", 114, "5162A1", 80);
-        Student t15= new Student("Azerina", "Qedirova", 115, "5164A1", 87);
+        Student t15= new Student("Azerina", "Qedirova1", 115, "5164A1", 87);
 
 
         Teacher m1=new Teacher("Rashad","Quliyev",201,"Java Backend",2500.0);
@@ -34,7 +34,7 @@ public class Main{
         System.out.println("-----------------------------------------");
         System.out.println("neticeni gormek ucun reqemi daxil edin");
 
-//funksiyalara class.lar duzelt
+
         Scanner sc =new Scanner(System.in);
         int n= sc.nextInt();
 

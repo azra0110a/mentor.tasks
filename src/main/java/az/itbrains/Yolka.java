@@ -86,8 +86,13 @@ public class Yolka {
             Hobbies hobbies=new Hobbies();
             hobbies.hobby(studentArray,sc);
         }
+        else if(secim.equals("4")){
+            sc.nextLine();
+            ExamQueue examQueue=new ExamQueue();
+            examQueue.novbeniIdareEt(studentArray,sc);
+        }
         else{
-            System.out.println("Duzgun secim edilmeyib !");
+            System.out.println("duzgun secim edilmeyib");
         }
     }
 }
