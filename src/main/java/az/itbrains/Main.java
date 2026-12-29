@@ -57,12 +57,15 @@ public class Main{
            yolka.yolkaYoxla(stuArray,sc);
             System.out.println();
             }
-        System.out.println();
-        System.out.println("***************************************************************************************");
         if(n==3){
             sc.nextLine();
             Hobbies hobbies=new Hobbies();
             hobbies.hobby(stuArray,sc);
+        }
+        if(n==4){
+            sc.nextLine();
+            ExamQueue examQueue=new ExamQueue();
+            examQueue.novbeniIdareEt(stuArray,sc);
         }
         }
 }

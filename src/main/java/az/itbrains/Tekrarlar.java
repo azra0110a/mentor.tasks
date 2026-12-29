@@ -87,11 +87,9 @@ public class Tekrarlar {
                     System.out.println("Tekrarlanan hem ad hem de soyad yoxdur");
                 }
             } if(text.equals("2")){
-                sc.nextLine();
                 Yolka yolka=new Yolka();
                 yolka.yolkaYoxla(stuArray,sc);
             }else if(text.equals("3")){
-                sc.nextLine();
                 Hobbies hobbies=new Hobbies();
                 hobbies.hobby(stuArray,sc);
             }

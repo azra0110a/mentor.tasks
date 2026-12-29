@@ -37,101 +37,135 @@ public class Hobbies {
             String elavesil = sc.nextLine().trim();
             if (elavesil.equals("*")) {
                 System.out.println("dayandirildi");
-                break;
+                break; // DEYISIKLIK: * yazanda Hobbies dovresinden cixmaq ucun
             } else if (elavesil.equals("H")) {
-                System.out.println("10: " + on);
-                System.out.println("11: " + onbir);
-                System.out.println("12: " + oniki);
-                System.out.println("13: " + onuc);
-                System.out.println("14: " + ondord);
-                System.out.println("15: " + onbes);
+                // ...
+            } else if (elavesil.equals("1")) { // DEYISIKLIK: sherhdeki 1-4 kecidleri aktivlesdirildi
+                Tekrarlar tekrarlar = new Tekrarlar();
+                tekrarlar.yoxla(studentArray, sc);
+            } else if (elavesil.equals("2")) {
+                Yolka yolka = new Yolka();
+                yolka.yolkaYoxla(studentArray, sc);
+            } else if (elavesil.equals("4")) {
+                ExamQueue examQueue = new ExamQueue();
+                examQueue.novbeniIdareEt(studentArray, sc);
             } else {
-                String[] hisseler = elavesil.split("\\s+");
-                String isare;
-                int aydi;
-                int hobi;
-
-                if (hisseler.length == 3 && (hisseler[0].equals("+") || hisseler[0].equals("-"))) {
-                    isare = hisseler[0];
-                    aydi = Integer.parseInt(hisseler[1]);
-                    hobi = Integer.parseInt(hisseler[2]);
-                } else if (hisseler.length == 1 && (hisseler[0].equals("+") || hisseler[0].equals("-"))) {
-                    isare = hisseler[0];
-                    aydi = sc.nextInt();
-                    hobi = sc.nextInt();
-                    sc.nextLine();
+             if (elavesil.equals("H")) {
+                    System.out.println("10: " + on);
+                    System.out.println("11: " + onbir);
+                    System.out.println("12: " + oniki);
+                    System.out.println("13: " + onuc);
+                    System.out.println("14: " + ondord);
+                    System.out.println("15: " + onbes);
                 } else {
-                    System.out.println("duzgun secim edilmeyib");
-                    continue;
-                }
+                    String[] hisseler = elavesil.split("\\s+");
+                    String isare;
+                    int aydi;
+                    int hobi;
 
-
-                Student tapilan = null;
-
-                for (int i = 0; i < studentArray.size(); i++) {
-                    if (studentArray.get(i).id == aydi) {
-                        tapilan = studentArray.get(i);
-                        break;
+                    if (hisseler.length == 3 && (hisseler[0].equals("+") || hisseler[0].equals("-"))) {
+                        isare = hisseler[0];
+                        aydi = Integer.parseInt(hisseler[1]);
+                        hobi = Integer.parseInt(hisseler[2]);
+                    } else if (hisseler.length == 1 && (hisseler[0].equals("+") || hisseler[0].equals("-"))) {
+                        isare = hisseler[0];
+                        aydi = sc.nextInt();
+                        hobi = sc.nextInt();
+                        sc.nextLine();
+                    } else {
+                        System.out.println("duzgun secim edilmeyib");
+                        continue;
                     }
-                }
-                if (tapilan == null || !hobiler.contains(hobi)) {
-                    System.out.println("hobi kodu ve ya telebe id yanlisdir");
-                    continue;
-                }
-                String hobiAdi = "";
-                boolean ugurlu = false;
 
 
-                if (isare.equals("+")) {
-                    if (hobi == 10) {
-                        on.add(tapilan.name);
-                    } else if (hobi == 11) {
-                        onbir.add(tapilan.name);
-                    } else if (hobi == 12) {
-                        oniki.add(tapilan.name);
-                    } else if (hobi == 13) {
-                        onuc.add(tapilan.name);
-                    } else if (hobi == 14) {
-                        ondord.add(tapilan.name);
-                    } else if (hobi == 15) {
-                        onbes.add(tapilan.name);
+                    Student tapilan = null;
+
+                    for (int i = 0; i < studentArray.size(); i++) {
+                        if (studentArray.get(i).id == aydi) {
+                            tapilan = studentArray.get(i);
+                            break;
+                        }
                     }
-                    System.out.println(tapilan.name + " adli telebe" + hobiAdi + " hobisine elave olundu");
-                } else {
-                    if (hobi == 10) {
-                        on.remove(tapilan.name);
-                    } else if (hobi == 11) {
-                        onbir.remove(tapilan.name);
-                    } else if (hobi == 12) {
-                        oniki.remove(tapilan.name);
-                    } else if (hobi == 13) {
-                        onuc.remove(tapilan.name);
-                    } else if (hobi == 14) {
-                        ondord.remove(tapilan.name);
-                    } else if (hobi == 15) {
-                        onbes.remove(tapilan.name);
+                    if (tapilan == null || !hobiler.contains(hobi)) {
+                        System.out.println("hobi kodu ve ya telebe id yanlisdir");
+                        continue;
                     }
-                    System.out.println(tapilan.name + " adli telebe " + hobiAdi + " hobisinden silindi");
+                    String hobiAdi = "";
+                    boolean ugurlu = false;
+
+
+                    if (isare.equals("+")) {
+                        if (hobi == 10) {
+                            ugurlu = on.add(tapilan.name);
+                            hobiAdi = "art";
+                        } // DEYISIKLIK: ugurlu ve hobiAdi dolduruldu
+                        else if (hobi == 11) {
+                            ugurlu = onbir.add(tapilan.name);
+                            hobiAdi = "guitar";
+                        } else if (hobi == 12) {
+                            ugurlu = oniki.add(tapilan.name);
+                            hobiAdi = "photo";
+                        } else if (hobi == 13) {
+                            ugurlu = onuc.add(tapilan.name);
+                            hobiAdi = "piano";
+                        } else if (hobi == 14) {
+                            ugurlu = ondord.add(tapilan.name);
+                            hobiAdi = "cooking";
+                        } else if (hobi == 15) {
+                            ugurlu = onbes.add(tapilan.name);
+                            hobiAdi = "kneeting";
+                        }
+
+                        if (ugurlu) { // DEYISIKLIK: tekrara gore ayri mesaj
+                            System.out.println(tapilan.name + " adli telebe " + hobiAdi + " hobisine elave olundu");
+                        } else {
+                            System.out.println(tapilan.name + " adli telebe zaten " + hobiAdi + " hobisinde var");
+                        }
+                    } else {
+                        if (hobi == 10) {
+                            ugurlu = on.remove(tapilan.name);
+                            hobiAdi = "art";
+                        } // DEYISIKLIK: ugurlu ve hobiAdi dolduruldu
+                        else if (hobi == 11) {
+                            ugurlu = onbir.remove(tapilan.name);
+                            hobiAdi = "guitar";
+                        } else if (hobi == 12) {
+                            ugurlu = oniki.remove(tapilan.name);
+                            hobiAdi = "photo";
+                        } else if (hobi == 13) {
+                            ugurlu = onuc.remove(tapilan.name);
+                            hobiAdi = "piano";
+                        } else if (hobi == 14) {
+                            ugurlu = ondord.remove(tapilan.name);
+                            hobiAdi = "cooking";
+                        } else if (hobi == 15) {
+                            ugurlu = onbes.remove(tapilan.name);
+                            hobiAdi = "kneeting";
+                        }
+
+                        if (ugurlu) { // DEYISIKLIK: olmayan/silinmis telebeye gore ayri mesaj
+                            System.out.println(tapilan.name + " adli telebe " + hobiAdi + " hobisinden silindi");
+                        } else {
+                            System.out.println("zaten " + tapilan.name + " adli telebe " + hobiAdi + " hobisinde yox idi");
+                        }
+                    }
+
                 }
+//            if(elavesil.equals("1")){
+//                Tekrarlar tekrarlar=new Tekrarlar();
+//                tekrarlar.yoxla(studentArray,sc);
+//            }else if(elavesil.equals("4")){
+//                ExamQueue examQueue=new ExamQueue();
+//                examQueue.novbeniIdareEt(studentArray,sc);
+//            }
+//            else if(elavesil.equals("2")){
+//                Yolka yolka=new Yolka();
+//                yolka.yolkaYoxla(studentArray,sc);
+//            }
+//            else{
+//                System.out.println("duzgun secim edilmeyib");
+//            }
 
             }
-            if(elavesil.equals("1")){
-                Tekrarlar tekrarlar=new Tekrarlar();
-                tekrarlar.yoxla(studentArray,sc);
-            }else if(elavesil.equals("4")){
-                sc.nextLine();
-                ExamQueue examQueue=new ExamQueue();
-                examQueue.novbeniIdareEt(studentArray,sc);
-            }
-            else if(elavesil.equals("2")){
-                sc.nextLine();
-                Yolka yolka=new Yolka();
-                yolka.yolkaYoxla(studentArray,sc);
-            }
-            else{
-                System.out.println("duzgun secim edilmeyib");
-            }
-
         }
-
     }}

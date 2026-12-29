@@ -11,7 +11,6 @@ public class ExamQueue {
             System.out.println("novbedeki son telebe ucun -> last");
             System.out.println("butun novbeni gormek ucun -> L");
             System.out.println("butun telebeleri novbeye yigmaq ucun -> A");
-            System.out.println("");
             System.out.println("cixmaq ucun -> * ");
 
             String secim=sc.nextLine().trim();
@@ -64,17 +63,18 @@ public class ExamQueue {
                 }else{
                     System.out.println("Imtahana gitdi: "+novbedeki.id+" .li telebe | isim: "+novbedeki.name);
                 }
-                }else if(secim.equals("peek")){
+                }else if(secim.equals("first") || secim.equals("peek")){
                 Student ilk=novbe.peek();
                 if(ilk==null){
                     System.out.println("novbe bosdur");
                 }else{
                     System.out.println("novbedeki ilk telebe: "+ilk.id+" "+ilk.name);
                 }
-            }else if(secim.equals("L")){
+            }else if(secim.equals("last")){
                 if(novbe.isEmpty()){
                     System.out.println("novbe bosdur");
                 }else{
+                    Student son=null;
                     int sira=1;
                     for(Student s:novbe){
                         System.out.println(sira + ". id: " + s.id + " | " + s.name + " " + s.surname + " (" + s.groupName + ")");
@@ -87,12 +87,10 @@ public class ExamQueue {
                 Tekrarlar tekrarlar=new Tekrarlar();
                 tekrarlar.yoxla(studentArray,sc);
             }else if(secim.equals("3")){
-                sc.nextLine();
                 Hobbies hobbies=new Hobbies();
                 hobbies.hobby(studentArray,sc);
             }
             else if(secim.equals("2")){
-                sc.nextLine();
                 Yolka yolka=new Yolka();
                 yolka.yolkaYoxla(studentArray,sc);
             }
