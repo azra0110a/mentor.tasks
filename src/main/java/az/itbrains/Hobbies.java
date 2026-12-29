@@ -37,10 +37,10 @@ public class Hobbies {
             String elavesil = sc.nextLine().trim();
             if (elavesil.equals("*")) {
                 System.out.println("dayandirildi");
-                break; // DEYISIKLIK: * yazanda Hobbies dovresinden cixmaq ucun
+                break;
             } else if (elavesil.equals("H")) {
                 // ...
-            } else if (elavesil.equals("1")) { // DEYISIKLIK: sherhdeki 1-4 kecidleri aktivlesdirildi
+            } else if (elavesil.equals("1")) {
                 Tekrarlar tekrarlar = new Tekrarlar();
                 tekrarlar.yoxla(studentArray, sc);
             } else if (elavesil.equals("2")) {
